@@ -47,14 +47,7 @@ money-management/
 - [Chart.js](https://www.chartjs.org/) — untuk grafik pie dan bar chart
 - localStorage — penyimpanan data di browser
 
-## Rencana Pengembangan
-
-- [ ] Sistem login multi-user
-- [ ] Backend + database (Laravel + MySQL)
-- [ ] Fitur budget / batas pengeluaran per bulan
-- [ ] Export laporan ke PDF
-- [ ] Notifikasi saldo menipis
 
 ## Dibuat oleh
 
-Prototype untuk tugas mata kuliah — Universitas Dian Nuswantoro (UDINUS)
+Prototype Sistem Management Keuangan Mahasiswa Rantau
