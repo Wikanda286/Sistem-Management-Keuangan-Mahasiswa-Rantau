@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Money Management — Aplikasi manajemen keuangan pribadi yang mudah dan cepat." />
+  <title>Money Management — Manajemen Keuangan</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar-brand">
+      <div class="brand-icon">💰</div>
+      <div>
+        <div class="brand-title">Money Management</div>
+        <div class="brand-sub">Manajemen Keuangan Pribadi</div>
+      </div>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="navbar-nav" id="navMenu">
+      <button id="nav-dashboard" class="nav-btn" onclick="showPage('dashboard')">Dashboard</button>
+      <button id="nav-input"     class="nav-btn" onclick="showPage('input')">Catat</button>
+      <button id="nav-laporan"   class="nav-btn" onclick="showPage('laporan')">Laporan</button>
+    </nav>
+  </header>
+
+  <main id="page-dashboard" class="page">
+
+    <div class="page-header page-header-row">
+      <div>
+        <div class="page-title">Ringkasan Bulan Ini</div>
+        <div class="page-sub" id="dashSubtitle"></div>
+      </div>
+      <select id="bulanFilter" class="select-filter" onchange="refreshDashboard()"></select>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">Total Pemasukan</div>
+        <div class="summary-value" id="totalIn" style="color:var(--green);">Rp 0</div>
+        <div class="summary-count" id="countIn">0 transaksi</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Total Pengeluaran</div>
+        <div class="summary-value" id="totalOut" style="color:var(--red);">Rp 0</div>
+        <div class="summary-count" id="countOut">0 transaksi</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Sisa Saldo</div>
+        <div class="summary-value" id="sisaSaldo">Rp 0</div>
+        <div class="summary-count" id="statusSaldo">-</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title">Pengeluaran per Kategori</div>
+        <div class="chart-wrap">
+          <canvas id="pieChart" role="img" aria-label="Pie chart pengeluaran per kategori">Grafik pengeluaran per kategori.</canvas>
+        </div>
+        <div class="pie-legend" id="pieLegend"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Transaksi Terbaru</div>
+        <div id="recentList"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <main id="page-input" class="page">
+    <div class="page-header">
+      <div class="page-title">Catat Transaksi</div>
+      <div class="page-sub">Tambah pemasukan atau pengeluaran baru</div>
+    </div>
+
+    <div class="form-wrap">
+      <div class="form-card">
+
+        <div class="form-group">
+          <label>Jenis Transaksi</label>
+          <div class="jenis-toggle">
+            <button id="btnPemasukan"   class="btn-jenis" onclick="setJenis('pemasukan')">+ Pemasukan</button>
+            <button id="btnPengeluaran" class="btn-jenis" onclick="setJenis('pengeluaran')">- Pengeluaran</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="inputNominal">Nominal (Rp)</label>
+          <input type="number" id="inputNominal" class="form-control" placeholder="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputKategori">Kategori</label>
+          <select id="inputKategori" class="form-control">
+            <option value="">Pilih kategori...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="inputKet">Keterangan (opsional)</label>
+          <input type="text" id="inputKet" class="form-control" placeholder="Misal: makan siang warung padang" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputTanggal">Tanggal</label>
+          <input type="date" id="inputTanggal" class="form-control" />
+        </div>
+
+        <button class="btn-submit" onclick="simpanTransaksi()">Simpan Transaksi</button>
+        <div class="form-msg" id="msgInput"></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="page-laporan" class="page">
+    <div class="page-header">
+      <div class="page-title">Laporan Bulanan</div>
+      <div class="page-sub">Rincian pemasukan dan pengeluaran per bulan</div>
+    </div>
+
+    <div class="two-col" style="margin-bottom:24px;">
+      <div class="card">
+        <div class="card-title">Tren Bulanan</div>
+        <div class="chart-wrap">
+          <canvas id="barChart" role="img" aria-label="Bar chart tren pemasukan dan pengeluaran per bulan">Grafik tren bulanan.</canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Ringkasan per Bulan</div>
+        <div id="monthSummary" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="laporan-filter-row">
+        <div class="card-title" style="margin-bottom:0;">Semua Transaksi</div>
+        <select id="filterBulanLaporan" class="select-filter" onchange="renderLaporan()">
+          <option value="all">Semua Bulan</option>
+        </select>
+      </div>
+      <div id="laporanTable"></div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/helpers.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/input.js"></script>
+  <script src="assets/js/laporan.js"></script>
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
